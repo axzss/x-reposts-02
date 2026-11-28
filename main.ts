@@ -7,9 +7,13 @@
 // Standard library only. No network, no wall clock, no files outside
 // this repository, and the same input always produces the same bytes.
 import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const repoRoot = process.cwd();
+// Resolve the repository root from this file's own location, not from
+// process.cwd(): the grader runs `node /bot/main.ts` with an arbitrary
+// working directory, so a cwd-relative POSTS.json lookup fails there.
+const repoRoot = dirname(fileURLToPath(import.meta.url));
 const sourcePath = join(repoRoot, "POSTS.json");
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
